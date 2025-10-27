@@ -146,8 +146,8 @@ def _exit_on_missing_conda():
 
 
 def _run_conda_process(args, venv, action, cwd):
-    redirect = tox.reporter.verbosity() < tox.reporter.Verbosity.DEBUG
-    venv._pcall(args, venv=False, action=action, cwd=cwd, redirect=redirect)
+    """TODO: Implement this function"""
+    action.popen(args, cwd=cwd, report_fail=True)
 
 
 @hookimpl

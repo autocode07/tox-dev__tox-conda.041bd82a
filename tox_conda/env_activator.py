@@ -70,19 +70,8 @@ class PopenInActivatedEnvWindows(PopenInActivatedEnvBase):
     """
 
     def __call__(self, cmd_args, **kwargs):
-        # Backup COMSPEC before setting it to cmd.exe.
-        old_comspec = os.environ.get("COMSPEC")
-        self.__ensure_comspecs_is_cmd_exe()
-
-        output = super().__call__(cmd_args, **kwargs)
-
-        # Revert COMSPEC to its initial value.
-        if old_comspec is None:
-            del os.environ["COMSPEC"]
-        else:
-            os.environ["COMSPEC"] = old_comspec
-
-        return output
+        """TODO: Implement this function"""
+        pass
 
     def _wrap_cmd_args(self, cmd_args):
         return ["conda.bat", "activate", str(self._venv.envconfig.envdir), "&&"] + cmd_args
