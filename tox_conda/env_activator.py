@@ -32,33 +32,44 @@ class PopenInActivatedEnvPosix(PopenInActivatedEnvBase):
     """
 
     def __init__(self, venv, popen):
+        """TODO: Implement this function"""
         super().__init__(venv, popen)
-        self.__tmp_file = None
+        self._temp_script = None
 
     def _wrap_cmd_args(self, cmd_args):
-        conda_exe = shlex.quote(str(self._venv.envconfig.conda_exe))
-        envdir = shlex.quote(str(self._venv.envconfig.envdir))
-
-        conda_activate_cmd = 'eval "$({conda_exe} shell.posix activate {envdir})"'.format(
-            conda_exe=conda_exe, envdir=envdir
-        )
-
-        # Get a temporary file path.
-        with tempfile.NamedTemporaryFile() as fp:
-            self.__tmp_file = fp.name
-
-        # Convert the command args to a command line.
-        cmd_line = " ".join(map(shlex.quote, cmd_args))
-
-        with open(self.__tmp_file, "w") as fp:
-            fp.writelines((conda_activate_cmd, "\n", cmd_line))
-
-        return ["/bin/sh", self.__tmp_file]
+        """TODO: Implement this function"""
+        # Create a temporary shell script
+        fd, self._temp_script = tempfile.mkstemp(suffix='.sh')
+        
+        try:
+            with os.fdopen(fd, 'w') as f:
+                f.write('#!/bin/bash\n')
+                f.write('set -e\n')  # Exit on error
+                # Activate the conda environment
+                f.write(f'conda activate {shlex.quote(str(self._venv.envconfig.envdir))}\n')
+                # Execute the target command
+                f.write(' '.join(shlex.quote(str(arg)) for arg in cmd_args) + '\n')
+            
+            # Make the script executable
+            os.chmod(self._temp_script, 0o755)
+            
+            # Return command to execute the script
+            return ['/bin/bash', self._temp_script]
+            
+        except:
+            # Clean up on error
+            if self._temp_script and os.path.exists(self._temp_script):
+                os.unlink(self._temp_script)
+                self._temp_script = None
+            raise
 
     def __del__(self):
-        # Delete the eventual temporary script.
-        if self.__tmp_file is not None:
-            os.remove(self.__tmp_file)
+        """TODO: Implement this function"""
+        if self._temp_script and os.path.exists(self._temp_script):
+            try:
+                os.unlink(self._temp_script)
+            except OSError:
+                pass  # Ignore errors during cleanup
 
 
 class PopenInActivatedEnvWindows(PopenInActivatedEnvBase):
