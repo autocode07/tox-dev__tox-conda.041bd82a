@@ -316,9 +316,8 @@ def tox_runtest_pre(venv):
 
 @hookimpl
 def tox_runtest(venv, redirect):
-    with activate_env(venv):
-        tox.venv.tox_runtest(venv, redirect)
-    return True
+    """TODO: Implement this function"""
+    pass
 
 
 @hookimpl(hookwrapper=True)
