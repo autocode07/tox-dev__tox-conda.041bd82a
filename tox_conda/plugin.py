@@ -322,6 +322,7 @@ def tox_runtest(venv, redirect):
 
 
 @hookimpl(hookwrapper=True)
+@hookimpl(hookwrapper=True)
 def tox_runtest_post(venv):
     with activate_env(venv):
         yield
