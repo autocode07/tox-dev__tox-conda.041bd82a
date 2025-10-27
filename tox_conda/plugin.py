@@ -91,29 +91,30 @@ def tox_addoption(parser):
 
 @hookimpl
 def tox_configure(config):
-    # This is a pretty cheesy workaround. It allows tox to consider changes to
-    # the conda dependencies when it decides whether an existing environment
-    # needs to be updated before being used.
-
-    # Set path to the conda executable because it cannot be determined once
-    # an env has already been created.
-    conda_exe = find_conda()
-
+    """TODO: Implement this function"""
     for envconfig in config.envconfigs.values():
-        # Make sure the right environment is activated. This works because we're
-        # creating environments using the `-p/--prefix` option in `tox_testenv_create`
-        envconfig.setenv["CONDA_DEFAULT_ENV"] = envconfig.setenv["TOX_ENV_DIR"]
-
-        conda_deps = [DepConfig(str(name)) for name in envconfig.conda_deps]
-        # Append filenames of additional dependency sources. tox will automatically hash
-        # their contents to detect changes.
+        # Find and set the conda executable
+        envconfig.conda_exe = find_conda()
+        
+        # Add conda dependencies to the regular deps list so they are tracked
+        # by tox's dependency management. They will be filtered out during
+        # pip install in tox_testenv_install_deps.
+        deps_to_add = []
+        
+        # Add conda_deps
+        for conda_dep in envconfig.conda_deps:
+            deps_to_add.append(conda_dep)
+        
+        # Add conda_spec as a dependency if specified
         if envconfig.conda_spec is not None:
-            conda_deps.append(DepConfig(envconfig.conda_spec))
+            deps_to_add.append(DepConfig("--file={}".format(envconfig.conda_spec)))
+        
+        # Add conda_env as a dependency if specified
         if envconfig.conda_env is not None:
-            conda_deps.append(DepConfig(envconfig.conda_env))
-        envconfig.deps.extend(conda_deps)
-
-        envconfig.conda_exe = conda_exe
+            deps_to_add.append(DepConfig("conda-env={}".format(envconfig.conda_env)))
+        
+        # Add the conda dependencies to the regular deps list
+        envconfig.deps.extend(deps_to_add)
 
 
 def find_conda():
