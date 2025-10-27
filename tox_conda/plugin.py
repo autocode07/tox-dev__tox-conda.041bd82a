@@ -186,8 +186,6 @@ def tox_testenv_create(venv, action):
             _run_conda_process(args, venv, action, basepath)
     else:
         args = [venv.envconfig.conda_exe, "create", "--yes", "-p", envdir]
-        for channel in venv.envconfig.conda_channels:
-            args += ["--channel", channel]
 
         # Add end-user conda create args
         args += venv.envconfig.conda_create_args
