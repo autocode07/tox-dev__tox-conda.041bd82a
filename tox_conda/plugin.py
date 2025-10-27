@@ -132,11 +132,6 @@ def find_conda():
     if path is None:
         _exit_on_missing_conda()
 
-    try:
-        subprocess.run([str(path), "-h"], stdout=subprocess.DEVNULL)
-    except subprocess.CalledProcessError:
-        _exit_on_missing_conda()
-
     return path
 
 
