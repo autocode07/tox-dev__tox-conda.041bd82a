@@ -32,27 +32,8 @@ def postprocess_path_option(testenv_config, value):
 
 
 def get_py_version(envconfig, action):
-    # Try to use basepython
-    match = re.match(r"python(\d)(?:\.(\d+))?(?:\.?(\d))?", envconfig.basepython)
-    if match:
-        groups = match.groups()
-        version = groups[0]
-        if groups[1]:
-            version += ".{}".format(groups[1])
-        if groups[2]:
-            version += ".{}".format(groups[2])
-
-    # First fallback
-    elif envconfig.python_info.version_info:
-        version = "{}.{}".format(*envconfig.python_info.version_info[:2])
-
-    # Second fallback
-    else:
-        code = "import sys; print('{}.{}'.format(*sys.version_info[:2]))"
-        result = action.popen([envconfig.basepython, "-c", code], report_fail=True, returnout=True)
-        version = result.decode("utf-8").strip()
-
-    return "python={}".format(version)
+    """TODO: Implement this function"""
+    pass
 
 
 @hookimpl
