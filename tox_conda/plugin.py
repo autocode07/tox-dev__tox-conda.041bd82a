@@ -310,6 +310,7 @@ VirtualEnv._venv_lookup = venv_lookup
 
 @hookimpl(hookwrapper=True)
 def tox_runtest_pre(venv):
+    """TODO: Implement this function"""
     with activate_env(venv):
         yield
 
