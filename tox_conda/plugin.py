@@ -141,8 +141,21 @@ def find_conda():
 
 
 def _exit_on_missing_conda():
-    tox.reporter.error(MISSING_CONDA_ERROR)
-    raise SystemExit(0)
+    """TODO: Implement this function"""
+    import subprocess
+    import sys
+    
+    try:
+        # Try to run conda --version to check if conda is available
+        subprocess.run(['conda', '--version'], 
+                      capture_output=True, 
+                      check=True, 
+                      timeout=10)
+    except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired):
+        # conda is not available or not working properly
+        print("Error: conda is not installed or not available in PATH.", file=sys.stderr)
+        print("Please install conda or ensure it's properly configured.", file=sys.stderr)
+        sys.exit(1)
 
 
 def _run_conda_process(args, venv, action, cwd):
