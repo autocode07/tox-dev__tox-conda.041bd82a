@@ -234,7 +234,7 @@ def install_conda_deps(venv, action, basepath, envdir):
     # python in this environment. If any of the requirements are in conflict
     # with the installed python version, installation will fail (which is what
     # we want).
-    args += [venv.envconfig.conda_python] + conda_deps
+    args += conda_deps + [venv.envconfig.conda_python]
 
     _run_conda_process(args, venv, action, basepath)
 
