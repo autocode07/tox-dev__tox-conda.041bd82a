@@ -21,8 +21,8 @@ MISSING_CONDA_ERROR = "Cannot locate the conda executable."
 
 
 class CondaDepOption(DepOption):
-    name = "conda_deps"
-    help = "each line specifies a conda dependency in pip/setuptools format"
+    name = 'conda_deps'
+    help = 'each line specifies a conda dependency in pip/setuptools format'
 
 
 def postprocess_path_option(testenv_config, value):
